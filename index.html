@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Qué polis eres?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f1e6;
+      margin: 0;
+      padding: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    .pregunta {
+      background: white;
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #d6c7a1;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #ccc;
+    }
+
+    #resultadoBox {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    img {
+      width: 120px;
+      margin-top: 10px;
+    }
+
+    .btn-final {
+      margin-top: 20px;
+      background: #8b6f3d;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🏛️ Descubre tu polis</h1>
+
+<div class="pregunta">
+  <p>1. ¿Qué prefieres?</p>
+  <button onclick="responder('atenas', this)">Pensar</button>
+  <button onclick="responder('esparta', this)">Competir</button>
+  <button onclick="responder('delfos', this)">Reflexionar</button>
+  <button onclick="responder('corinto', this)">Colaborar</button>
+</div>
+
+<div class="pregunta">
+  <p>2. ¿Cómo actúas en un reto?</p>
+  <button onclick="responder('corinto', this)">En equipo</button>
+  <button onclick="responder('delfos', this)">Pensando antes</button>
+  <button onclick="responder('esparta', this)">Con fuerza</button>
+  <button onclick="responder('atenas', this)">Con estrategia</button>
+</div>
+
+<div class="pregunta">
+  <p>3. ¿Qué te gusta más?</p>
+  <button onclick="responder('delfos', this)">Expresarme</button>
+  <button onclick="responder('atenas', this)">Aprender</button>
+  <button onclick="responder('corinto', this)">Relacionarme</button>
+  <button onclick="responder('esparta', this)">Deporte</button>
+</div>
+
+<div class="pregunta">
+  <p>4. En tu grupo eres…</p>
+  <button onclick="responder('corinto', this)">El que ayuda</button>
+  <button onclick="responder('esparta', this)">El líder</button>
+  <button onclick="responder('delfos', this)">El tranquilo</button>
+  <button onclick="responder('atenas', this)">El estratega</button>
+</div>
+
+<div class="pregunta">
+  <p>5. ¿Qué actividad prefieres?</p>
+  <button onclick="responder('atenas', this)">Juegos de lógica</button>
+  <button onclick="responder('corinto', this)">Trabajo en equipo</button>
+  <button onclick="responder('esparta', this)">Competición física</button>
+  <button onclick="responder('delfos', this)">Creatividad</button>
+</div>
+
+<div class="pregunta">
+  <p>6. ¿Cómo tomas decisiones?</p>
+  <button onclick="responder('delfos', this)">Con calma</button>
+  <button onclick="responder('esparta', this)">Rápido</button>
+  <button onclick="responder('atenas', this)">Pensando bien</button>
+  <button onclick="responder('corinto', this)">En grupo</button>
+</div>
+
+<div class="pregunta">
+  <p>7. ¿Qué valor es más importante?</p>
+  <button onclick="responder('corinto', this)">Compañerismo</button>
+  <button onclick="responder('atenas', this)">Inteligencia</button>
+  <button onclick="responder('delfos', this)">Equilibrio</button>
+  <button onclick="responder('esparta', this)">Valentía</button>
+</div>
+
+<button class="btn-final" onclick="resultado()">Ver resultado</button>
+
+<div id="resultadoBox"></div>
+
+<script>
+let puntos = {
+  esparta: 0,
+  atenas: 0,
+  corinto: 0,
+  delfos: 0
+};
+
+function responder(polis, boton){
+  puntos[polis]++;
+  let botones = boton.parentElement.querySelectorAll("button");
+  botones.forEach(b => b.disabled = true);
+}
+
+function resultado(){
+  let ganador = Object.keys(puntos).reduce((a, b) => 
+    puntos[a] > puntos[b] ? a : b
+  );
+
+  let datos = {
+    esparta: {
+      titulo: "🔥 ESPARTA",
+      descripcion: "Fuerte, valiente y competitivo.",
+      imagen: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Spartan_shield_lambda.svg"
+    },
+    atenas: {
+      titulo: "🏛️ ATENAS",
+      descripcion: "Inteligente, creativo y estratégico.",
+      imagen: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Athenian_owl.svg"
+    },
+    corinto: {
+      titulo: "🌊 CORINTO",
+      descripcion: "Sociable, cooperativo y comunicador.",
+      imagen: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Ancient_Corinth_coin.jpg"
+    },
+    delfos: {
+      titulo: "🎭 DELFOS",
+      descripcion: "Reflexivo, tranquilo y equilibrado.",
+      imagen: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Omphalos.jpg"
+    }
+  };
+
+  let r = datos[ganador];
+
+  document.getElementById("resultadoBox").innerHTML = `
+    <h2>${r.titulo}</h2>
+    <p>${r.descripcion}</p>
+    <img src="${r.imagen}">
+  `;
+}
+</script>
+
+</body>
+</html>
